@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Tax Filing - Client Information Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e6ef;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #2c5aa0;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .security-note {
+            background-color: #f0f7ff;
+            border-left: 4px solid #2c5aa0;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .security-note i {
+            color: #2c5aa0;
+            font-size: 1.3rem;
+            margin-right: 15px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 10px;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .required {
+            color: #e63946;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d9e6;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 25px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .submit-btn {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1e3d6f;
+        }
+        
+        footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #e0e6ef;
+        }
+        
+        .privacy-link {
+            color: #2c5aa0;
+            text-decoration: none;
+        }
+        
+        .privacy-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 0 100%;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .field-explanation {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .field-explanation h3 {
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h1>Secure Tax Filing Portal</h1>
+            </div>
+            <p class="subtitle">Please provide the required information below to enable us to file your income tax return accurately and securely. All data is encrypted and protected.</p>
+        </header>
+        
+        <div class="form-container">
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <strong>Security Assurance:</strong> All information you provide is encrypted using 256-bit SSL encryption. We adhere to strict data privacy policies and never share your information with third parties.
+                </div>
+            </div>
+            
+            <form id="taxForm">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="As per PAN card">
+                        </div>
+                        <div class="form-group">
+                            <label for="panNumber">PAN Number <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="text" id="panNumber" name="panNumber" required placeholder="ABCDE1234F" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" maxlength="10">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="hint">10 character PAN (e.g., ABCDE1234F)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="tel" id="mobile" name="mobile" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="email" id="email" name="email" required placeholder="you@example.com">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="filingPassword">E-filing Password <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="password" id="filingPassword" name="filingPassword" required placeholder="Income tax portal password">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="hint">Password for the Income Tax e-filing portal</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bank Account Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-university"></i> Bank Account Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bankName">Bank Name <span class="required">*</span></label>
+                            <input type="text" id="bankName" name="bankName" required placeholder="Name of your bank">
+                        </div>
+                        <div class="form-group">
+                            <label for="accountNumber">Bank Account Number <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="text" id="accountNumber" name="accountNumber" required placeholder="Account number" pattern="[0-9]{9,18}">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="hint">Account number (9-18 digits)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ifscCode">IFSC Code <span class="required">*</span></label>
+                            <div class="input-with-icon">
+                                <input type="text" id="ifscCode" name="ifscCode" required placeholder="11 character IFSC" pattern="[A-Z]{4}0[A-Z0-9]{6}" maxlength="11">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="hint">11 character IFSC (e.g., SBIN0001234)</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="accountType">Account Type <span class="required">*</span></label>
+                            <select id="accountType" name="accountType" required>
+                                <option value="">Select account type</option>
+                                <option value="savings">Savings Account</option>
+                                <option value="current">Current Account</option>
+                                <option value="od">Overdraft Account</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> Additional Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filingType">Type of ITR Filing</label>
+                            <select id="filingType" name="filingType">
+                                <option value="">Select filing type</option>
+                                <option value="itr1">ITR-1 (Salaried Individuals)</option>
+                                <option value="itr2">ITR-2 (Individuals & HUFs without business income)</option>
+                                <option value="itr3">ITR-3 (Individuals & HUFs with business income)</option>
+                                <option value="itr4">ITR-4 (Presumptive Business Income)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="aadhar">Aadhar Number (Optional)</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="aadhar" name="aadhar" placeholder="12-digit Aadhar" pattern="[0-9]{12}">
+                                <i class="fas fa-id-badge"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">I hereby confirm that all the information provided is accurate to the best of my knowledge. I authorize the tax consultant to file my income tax return using the provided credentials.</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacy" name="privacy" required>
+                        <label for="privacy">I have read and agree to the <a href="#" class="privacy-link">Privacy Policy</a> and understand how my data will be used and protected.</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Information Securely
+                </button>
+            </form>
+            
+            <div class="field-explanation">
+                <h3>Why we need this information:</h3>
+                <p><strong>PAN Number:</strong> Required for identity verification and linking with Income Tax Department records.</p>
+                <p><strong>Date of Birth:</strong> Needed for age verification and accurate tax calculations.</p>
+                <p><strong>E-filing Password:</strong> Required to authenticate and submit your tax return on the official Income Tax portal.</p>
+                <p><strong>Bank Details:</strong> Necessary for processing tax refunds directly to your bank account via ECS.</p>
+                <p><strong>IFSC Code:</strong> Required to identify your bank branch for electronic fund transfers.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Secure Tax Filing Portal. All rights reserved.</p>
+            <p>For assistance, contact: support@taxfilingportal.com | +91-XXX-XXX-XXXX</p>
+            <p>This site is protected by SSL encryption. Your data security is our priority.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission handling
+        document.getElementById('taxForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // In a real application, you would send this data to a secure server
+            // For this example, we'll just show a confirmation alert
+            alert('Thank you! Your information has been submitted securely.\n\nIn a real application, this data would be encrypted and sent to a secure server for processing.\n\nDo not share your e-filing password with anyone via unsecured channels.');
+            
+            // Reset form after submission (in real implementation, you might not want to do this)
+            // this.reset();
+        });
+        
+        // Set max date for date of birth (must be at least 18 years old)
+        const dobInput = document.getElementById('dob');
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        dobInput.max = maxDate.toISOString().split('T')[0];
+        
+        // Add pattern validation hints
+        document.getElementById('panNumber').addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+        
+        document.getElementById('ifscCode').addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+        
+        // Mobile number validation
+        document.getElementById('mobile').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').substring(0, 10);
+        });
+        
+        // Aadhar validation
+        document.getElementById('aadhar').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').substring(0, 12);
+        });
+    </script>
+</body>
+</html>
